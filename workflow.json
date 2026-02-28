@@ -1,0 +1,88 @@
+{
+  "workflow": {
+    "nodes": [
+      {
+        "id": "input_node",
+        "type": "Input",
+        "label": "User Input",
+        "nodeCategory": "input"
+      },
+      {
+        "id": "verification_agent",
+        "type": "Agent",
+        "label": "Verification Assistant Agent",
+        "nodeCategory": "agent",
+        "agent_id": "69a375fa5d446100f182a96b"
+      },
+      {
+        "id": "booth_agent",
+        "type": "Agent",
+        "label": "Booth Optimizer Agent",
+        "nodeCategory": "agent",
+        "agent_id": "69a375fac09292a31f7070ad"
+      },
+      {
+        "id": "deal_agent",
+        "type": "Agent",
+        "label": "Deal Inquiry Agent",
+        "nodeCategory": "agent",
+        "agent_id": "69a375fb3b5e8b913b82c65b"
+      }
+    ],
+    "edges": [
+      {
+        "source": "input_node",
+        "target": "verification_agent"
+      },
+      {
+        "source": "input_node",
+        "target": "booth_agent"
+      },
+      {
+        "source": "input_node",
+        "target": "deal_agent"
+      }
+    ]
+  },
+  "agents": {
+    "verification_agent": {
+      "agent_id": "69a375fa5d446100f182a96b",
+      "name": "Verification Assistant Agent",
+      "description": "Analyzes uploaded vendor documents (business registration, licenses, ID), summarizes key details for admin review, flags missing or inconsistent information, and suggests verification status recommendations for the hG Verified B2B Trade Network.",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1,
+      "tools": [],
+      "image_output_config": null,
+      "voice_config": null,
+      "file_output": false
+    },
+    "booth_agent": {
+      "agent_id": "69a375fac09292a31f7070ad",
+      "name": "Booth Optimizer Agent",
+      "description": "Reviews vendor booth content including product descriptions, pricing presentation, images, and compliance docs; generates actionable suggestions to improve booth quality, SEO, and buyer appeal for the hG Verified platform.",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.6,
+      "top_p": 0.95,
+      "tools": [],
+      "image_output_config": null,
+      "voice_config": null,
+      "file_output": false
+    },
+    "deal_agent": {
+      "agent_id": "69a375fb3b5e8b913b82c65b",
+      "name": "Deal Inquiry Agent",
+      "description": "Helps buyers and investors draft structured deal inquiry messages by analyzing the target vendor's booth info (products, MOQ, pricing), user's requirements, and generating professional inquiry templates for the hG Verified platform.",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.5,
+      "top_p": 0.95,
+      "tools": [],
+      "image_output_config": null,
+      "voice_config": null,
+      "file_output": false
+    }
+  }
+}

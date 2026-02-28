@@ -1,0 +1,36 @@
+{
+  "agent_name": "Deal Inquiry Agent",
+  "agent_id": "69a375fb3b5e8b913b82c65b",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "schema": {
+    "type": "object",
+    "properties": {
+      "inquiry_messages": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "tone": { "type": "string" },
+            "subject": { "type": "string" },
+            "message": { "type": "string" }
+          },
+          "required": ["tone", "subject", "message"],
+          "additionalProperties": false
+        }
+      },
+      "negotiation_tips": {
+        "type": "array",
+        "items": { "type": "string" }
+      },
+      "follow_up_questions": {
+        "type": "array",
+        "items": { "type": "string" }
+      },
+      "summary": { "type": "string" }
+    },
+    "required": ["inquiry_messages", "negotiation_tips", "follow_up_questions", "summary"],
+    "additionalProperties": false
+  }
+}

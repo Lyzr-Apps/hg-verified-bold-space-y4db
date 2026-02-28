@@ -1,0 +1,53 @@
+{
+  "agent_name": "Verification Assistant Agent",
+  "agent_id": "69a375fa5d446100f182a96b",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "schema": {
+    "type": "object",
+    "properties": {
+      "document_summary": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "document_type": { "type": "string" },
+            "status": { "type": "string" },
+            "key_details": { "type": "string" }
+          },
+          "required": ["document_type", "status", "key_details"],
+          "additionalProperties": false
+        }
+      },
+      "consistency_check": {
+        "type": "object",
+        "properties": {
+          "is_consistent": { "type": "boolean" },
+          "details": { "type": "string" }
+        },
+        "required": ["is_consistent", "details"],
+        "additionalProperties": false
+      },
+      "missing_items": {
+        "type": "array",
+        "items": { "type": "string" }
+      },
+      "red_flags": {
+        "type": "array",
+        "items": { "type": "string" }
+      },
+      "recommendation": {
+        "type": "object",
+        "properties": {
+          "status": { "type": "string" },
+          "reasoning": { "type": "string" }
+        },
+        "required": ["status", "reasoning"],
+        "additionalProperties": false
+      }
+    },
+    "required": ["document_summary", "consistency_check", "missing_items", "red_flags", "recommendation"],
+    "additionalProperties": false
+  }
+}
